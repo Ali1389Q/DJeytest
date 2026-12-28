@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دی‌جی و تبلیغ موزیک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1033;--fg:#f6f1ff;--hot:#ff4fa3;--sun:#ffc43d;--card:#2a1a4d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 18px}
+h1{font-size:clamp(2.6rem,12vw,4.6rem);font-weight:900;line-height:1.3}
+h2{margin:48px 0 12px;font-weight:900;color:var(--sun)}
+.disc{width:190px;aspect-ratio:1;border-radius:50%;margin:24px auto;background:radial-gradient(circle,var(--hot) 0 22%,transparent 23%),repeating-radial-gradient(circle,#000 0 3px,#241a33 4px 6px)}
+.playing .disc{animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.playing .disc{animation:none}}
+.track{background:var(--card);padding:14px;border-radius:12px;margin-bottom:10px}
+audio{width:100%;margin-top:8px}
+input,textarea{width:100%;padding:12px;margin-bottom:10px;border:0;border-radius:8px;font:inherit}
+button,.btn{display:inline-block;background:var(--hot);color:#1b1033;border:0;border-radius:99px;padding:10px 24px;font:900 1rem Vazirmatn,Tahoma;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>دی‌جی شما</h1>
+<p>اجرای مهمانی و مراسم، ساخت میکس و تبلیغ آهنگ شما.</p>
+<div class="disc" aria-hidden="true"></div>
+<a class="btn" href="#order">سفارش تبلیغ موزیک</a>
+
+<h2>آهنگ‌های ویژه</h2>
+<div id="list"></div>
+
+<h2>تعرفهٔ تبلیغ</h2>
+<div class="track"><b>معرفی در صفحهٔ اول</b><br>آهنگ شما یک هفته در همین فهرست. قیمت: تماس بگیرید</div>
+<div class="track"><b>پخش در میکس</b><br>حضور آهنگ در میکس بعدی. قیمت: تماس بگیرید</div>
+
+<h2 id="order">سفارش</h2>
+<form id="f">
+<input id="n" required placeholder="نام هنرمند">
+<input id="l" type="url" placeholder="لینک آهنگ">
+<textarea id="m" rows="3" placeholder="توضیح شما"></textarea>
+<button>ارسال در واتساپ</button>
+</form>
+</main>
+<script>
+// این بخش را ویرایش کنید
+const PHONE = "989120000000";
+const TRACKS = [
+  {title:"میکس تابستان", file:"music/track1.mp3"},
+  {title:"آهنگ تبلیغی هفته", file:"music/track2.mp3"}
+];
+const list = document.getElementById("list");
+TRACKS.forEach(t=>{
+  const d=document.createElement("div"); d.className="track"; d.textContent=t.title;
+  const a=document.createElement("audio"); a.controls=true; a.preload="none"; a.src=t.file;
+  a.onplay=()=>{document.querySelectorAll("audio").forEach(x=>x!==a&&x.pause());document.body.classList.add("playing")};
+  a.onpause=()=>{if([...document.querySelectorAll("audio")].every(x=>x.paused))document.body.classList.remove("playing")};
+  d.append(a); list.append(d);
+});
+document.getElementById("f").onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value;
+  location.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("سفارش تبلیغ\nهنرمند: "+v("n")+"\nلینک: "+v("l")+"\n"+v("m"));
+};
+</script>
+</body>
+</html>
