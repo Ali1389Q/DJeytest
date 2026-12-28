@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دی‌جی و تبلیغ موزیک</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1033;--fg:#f6f1ff;--hot:#ff4fa3;--sun:#ffc43d;--card:#2a1a4d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.9 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:24px 18px}
+h1{font-size:clamp(2.6rem,12vw,4.6rem);font-weight:900;line-height:1.3}
+h2{margin:48px 0 12px;font-weight:900;color:var(--sun)}
+.disc{width:190px;aspect-ratio:1;border-radius:50%;margin:24px auto;background:radial-gradient(circle,var(--hot) 0 22%,transparent 23%),repeating-radial-gradient(circle,#000 0 3px,#241a33 4px 6px)}
+.playing .disc{animation:spin 2s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.playing .disc{animation:none}}
+.track{background:var(--card);padding:14px;border-radius:12px;margin-bottom:10px}
+audio{width:100%;margin-top:8px}
+input,textarea{width:100%;padding:12px;margin-bottom:10px;border:0;border-radius:8px;font:inherit}
+button,.btn{display:inline-block;background:var(--hot);color:#1b1033;border:0;border-radius:99px;padding:10px 24px;font:900 1rem Vazirmatn,Tahoma;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<nav style="display:flex;gap:16px;margin-bottom:16px"><a style="color:var(--sun)" href="index.html">خانه</a><a style="color:var(--sun)" href="about.html">درباره و تماس</a></nav>
+<h1>درباره و تماس</h1>
+<p>اینجا خودتان را معرفی کنید: سبک موسیقی، سابقه و نوع مراسمی که اجرا می‌کنید.</p>
+<h2>تماس</h2>
+<div class="track"><a class="btn" href="https://wa.me/989120000000">پیام در واتساپ</a></div>
+</main>
+</body>
+</html>
